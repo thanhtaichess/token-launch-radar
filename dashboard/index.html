@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer Radar — pre-token protocols priced by their live peers</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Peer Radar</h1>
+      <p class="tagline">Pre-token protocols, priced by the tokens that already trade in their category.</p>
+    </div>
+  </div>
+  <p class="meta" id="metaLine">Loading the sealed snapshot…</p>
+  <div class="chips" id="statChips"></div>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="boardTitle">
+    <div class="board-head">
+      <h2 id="boardTitle">The board — pre-token protocols by implied value</h2>
+      <p class="count" id="rowCount"></p>
+    </div>
+    <form class="toolbar" id="toolbar">
+      <label>Search <input type="search" id="q" placeholder="name or slug" autocomplete="off"></label>
+      <label>Category <select id="catSel"><option value="">All categories</option></select></label>
+      <label>Chain <select id="chainSel"><option value="">All chains</option></select></label>
+      <label>Confidence <select id="confSel">
+        <option value="">Any</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option>
+      </select></label>
+      <label class="check"><input type="checkbox" id="watchOnly"> Watchlist only</label>
+      <label>Sort <select id="sortSel">
+        <option value="value">Implied value</option><option value="tvl">TVL</option>
+        <option value="growth">7-day change</option><option value="age">Tokenless age</option><option value="multiple">Peer multiple</option>
+      </select></label>
+    </form>
+    <div class="table-wrap">
+      <table id="board">
+        <thead><tr>
+          <th class="num">Rank</th><th>Protocol</th><th>Category</th><th class="num">Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Peer ×</th><th>Conf.</th><th class="num">Implied value</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint">Select any row for its model breakdown and farm plan. A star marks the house watchlist — it is a floor this board always covers, never a boost: watchlist rows are scored by the same function as every other row.</p>
+  </section>
+
+  <section class="panel model-panel" aria-labelledby="modelTitle">
+    <h2 id="modelTitle">How a row gets its value</h2>
+    <p class="formula"><code>implied value = TVL × peer multiple × momentum × maturity × reach</code></p>
+    <p>
+      The <strong>peer multiple</strong> is the median market-cap / TVL of the live tokens in the protocol's own
+      category, read from this same snapshot and shrunk toward the global median when a category has few peers —
+      a category with 3 live tokens is a hint, one with 15 is evidence. <strong>Momentum</strong> moves a row with its
+      7-day TVL change, clamped so one wild week cannot dominate. <strong>Maturity</strong> pays for time already run
+      without a token. <strong>Reach</strong> pays a little for each chain the protocol runs on. Every row shows its
+      multiple, its peer count and a confidence grade, so any number on this page can be re-derived by hand
+      from the printed factors (the multipliers are shown rounded to four decimals, so a hand check lands
+      within a few hundredths of a percent).
+      Wrapped, staked, bridged and exchange-branded products of assets that already trade are set aside before
+      ranking — a bridge's TVL is other assets in transit, and a wrapped token is not a token that does not exist yet.
+    </p>
+    <div class="table-wrap">
+      <table id="catTable">
+        <thead><tr><th>Category</th><th class="num">Live peers</th><th class="num">Median mcap / TVL</th><th class="num">Borrowed multiple</th><th>Confidence</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel detail" id="detail" hidden aria-labelledby="detailTitle">
+    <div class="board-head">
+      <h2 id="detailTitle">Protocol detail</h2>
+      <button type="button" id="closeDetail">Close</button>
+    </div>
+    <div id="detailBody"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="liveTitle">
+    <h2 id="liveTitle">Already trading — the peer set, kept apart</h2>
+    <p>These protocols have tokens. The board never ranks them and never lends them a model value: the market has
+    already spoken. They are shown because they are the evidence — the multiples above are read from this set.</p>
+    <div class="table-wrap">
+      <table id="liveTable">
+        <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">mcap / TVL</th><th class="num">7d</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>This board values protocols against their live peers. It does not predict whether or when any protocol
+  issues a token, and a farm plan is a record of what using a protocol costs — not a promise of any reward.
+  Figures are read from the sealed snapshot named above; nothing on this page is fetched live.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
